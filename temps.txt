@@ -1,0 +1,29 @@
+void setup() 
+  { 
+  pinMode(A5,INPUT); 
+  pinMode(13,OUTPUT); 
+   
+  Serial.begin(9600); 
+} 
+ 
+void loop() 
+{ 
+  int v=analogRead(A5); 
+  
+  float temp=0; 
+  temp=v*(5000.0/1024.0); 
+   
+  float Atemp=0; 
+  Atemp=(temp-500.0)/10.0; 
+   
+  if(Atemp>20)
+  {
+    digitalWrite(13,HIGH); 
+}
+else  
+
+{
+digitalWrite(13,LOW); 
+} 
+  
+}

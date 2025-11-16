@@ -1,0 +1,22 @@
+// C++ code
+//
+void setup() 
+{ 
+pinMode(12, INPUT); 
+pinMode(13, OUTPUT);
+}
+
+void loop() 
+{
+   
+int pir=LOW; 
+pir = digitalRead(12); 
+if(pir==HIGH) 
+{ 
+digitalWrite(13,HIGH); 
+} 
+else 
+{
+  digitalWrite(13,LOW);
+} 
+}

@@ -1,0 +1,27 @@
+/ C++ code
+//
+#include <LiquidCrystal_I2C.h> 
+LiquidCrystal_I2C lcd(0x27, 16, 2); 
+const int buttonPin = 2; 
+bool scrollRight = true;   
+int lastButtonState = HIGH; 
+void setup() { 
+lcd.init(); 
+lcd.backlight(); 
+lcd.setCursor(0, 0); 
+lcd.print("Chowdhury");
+pinMode(buttonPin, INPUT_PULLUP); 
+} 
+void loop() { 
+int buttonState = digitalRead(buttonPin); 
+if (buttonState == LOW && lastButtonState == HIGH) { 
+scrollRight = !scrollRight;  
+delay(200);  
+} 
+lastButtonState = buttonState; 
+if (scrollRight) { 
+lcd.scrollDisplayRight(); 
+} else { 
+lcd.scrollDisplayLeft(); 
+} 
+  delay(100); }

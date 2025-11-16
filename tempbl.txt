@@ -1,0 +1,54 @@
+#define SENSOR_TYPE 0     // 0 = LM36/TMP36, 1 = LM35 
+#define SENSOR_PIN A1 
+#define LED1_PIN 13        
+#define LED2_PIN 12        
+// First LED (Moderate Temp Alert) 
+// Second LED (High Temp Alert) 
+#define BUZZER1_PIN 8      // First Buzzer 
+#define BUZZER2_PIN 9      // Second Buzzer 
+float setTemp = 30.0;      
+// First temperature limit 
+float highTemp = 55.0;     // Second temperature limit (setTemp + 5) 
+void setup() { 
+Serial.begin(9600); 
+pinMode(SENSOR_PIN, INPUT); 
+pinMode(LED1_PIN, OUTPUT); 
+pinMode(LED2_PIN, OUTPUT); 
+pinMode(BUZZER1_PIN, OUTPUT); 
+pinMode(BUZZER2_PIN, OUTPUT); 
+// Initially off 
+digitalWrite(LED1_PIN, LOW); 
+digitalWrite(LED2_PIN, LOW); 
+digitalWrite(BUZZER1_PIN, LOW); 
+digitalWrite(BUZZER2_PIN, LOW); 
+} 
+void loop() { 
+int raw = analogRead(SENSOR_PIN); 
+float voltage = raw * (5.0 / 1023.0); 
+  float tempC; 
+  // Convert to temperature 
+  if (SENSOR_TYPE == 0) 
+    tempC = (voltage - 0.5) * 100.0;    // LM36/TMP36 
+  else 
+    tempC = voltage * 100.0;            // LM35 
+  Serial.print("Temperature: "); 
+  Serial.print(tempC); 
+  Serial.println(" °C"); 
+  // --- Stage 1 Alert (Moderate Temp) --- 
+  if (tempC >= setTemp) { 
+    digitalWrite(LED1_PIN, HIGH); 
+    digitalWrite(BUZZER1_PIN, HIGH); 
+  } else { 
+    digitalWrite(LED1_PIN, LOW); 
+    digitalWrite(BUZZER1_PIN, LOW); 
+  } 
+  // --- Stage 2 Alert (High Temp) --- 
+  if (tempC >= highTemp) { 
+    digitalWrite(LED2_PIN, HIGH); 
+    digitalWrite(BUZZER2_PIN, HIGH); 
+  } else { 
+    digitalWrite(LED2_PIN, LOW); 
+    digitalWrite(BUZZER2_PIN, LOW); 
+} 
+delay(1000); 
+}
